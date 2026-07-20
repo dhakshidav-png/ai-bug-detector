@@ -1,0 +1,24 @@
+package com.bugdetector.backend.controller;
+
+import com.bugdetector.backend.model.HistoryEntry;
+import com.bugdetector.backend.service.HistoryService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+public class HistoryController {
+
+    private final HistoryService historyService;
+
+    public HistoryController(HistoryService historyService) {
+        this.historyService = historyService;
+    }
+
+    /** Matches: getHistory() in src/services/api.js */
+    @GetMapping("/history")
+    public List<HistoryEntry> history() {
+        return historyService.getAll();
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Backend (BackendApplication)",
+      "request": "launch",
+      "mainClass": "com.bugdetector.backend.BackendApplication",
+      "projectName": "backend",
+      "cwd": "${workspaceFolder}/backend"
+    },
+    {
+      "type": "node-terminal",
+      "name": "Run Frontend (npm run dev)",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run Backend + Frontend",
+      "configurations": ["Run Backend (BackendApplication)", "Run Frontend (npm run dev)"]
+    }
+  ]
+}
